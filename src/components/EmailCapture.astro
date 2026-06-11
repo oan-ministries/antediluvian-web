@@ -1,0 +1,130 @@
+---
+// EmailCapture.astro — Netlify Forms email capture
+---
+
+<section
+  id="notify"
+  class="relative py-32 px-6 overflow-hidden"
+  style="background: linear-gradient(180deg, #080808 0%, rgba(139,0,0,0.08) 50%, #080808 100%);"
+>
+  <div class="max-w-2xl mx-auto text-center">
+
+    <!-- Eyebrow -->
+    <p
+      class="font-cinzel text-xs tracking-[0.4em] uppercase mb-6"
+      style="color: var(--color-crimson); opacity: 0.9;"
+    >
+      Access
+    </p>
+
+    <!-- Heading -->
+    <h2
+      class="font-cinzel font-black uppercase mb-5"
+      style="font-size: clamp(2.5rem, 6vw, 4.5rem); color: #e8e0d0; letter-spacing: 0.1em; line-height: 1.05;"
+    >
+      Be First.
+    </h2>
+
+    <!-- Gold rule -->
+    <div class="w-24 gold-rule mx-auto mb-6"></div>
+
+    <!-- Subtext -->
+    <p
+      class="font-cinzel tracking-wider mb-14 text-sm md:text-base"
+      style="color: rgba(232,224,208,0.55); letter-spacing: 0.08em;"
+    >
+      When the gates open, you'll know.
+    </p>
+
+    <!-- Netlify Form -->
+    <form
+      name="email-capture"
+      method="POST"
+      data-netlify="true"
+      netlify-honeypot="bot-field"
+      class="flex flex-col sm:flex-row gap-0 max-w-xl mx-auto"
+      onsubmit="handleSubmit(event)"
+    >
+      <!-- Netlify hidden input -->
+      <input type="hidden" name="form-name" value="email-capture" />
+
+      <!-- Honeypot -->
+      <p class="hidden">
+        <label>Don't fill this out: <input name="bot-field" /></label>
+      </p>
+
+      <!-- Email input -->
+      <input
+        type="email"
+        name="email"
+        placeholder="your@email.com"
+        required
+        class="flex-1 px-6 py-4 text-sm outline-none transition-all duration-300 font-inter"
+        style="
+          background: rgba(255,255,255,0.04);
+          border: 1px solid rgba(201,168,76,0.25);
+          border-right: none;
+          color: #e8e0d0;
+          letter-spacing: 0.04em;
+        "
+        onfocus="this.style.borderColor='rgba(201,168,76,0.6)'; this.style.background='rgba(255,255,255,0.06)'"
+        onblur="this.style.borderColor='rgba(201,168,76,0.25)'; this.style.background='rgba(255,255,255,0.04)'"
+      />
+
+      <!-- Submit button -->
+      <button
+        type="submit"
+        class="px-8 py-4 font-cinzel text-xs tracking-[0.2em] uppercase font-semibold transition-all duration-300 whitespace-nowrap"
+        style="
+          background: var(--color-aged-gold);
+          color: #080808;
+          border: 1px solid var(--color-aged-gold);
+        "
+        onmouseover="this.style.background='var(--color-aged-gold-light)'"
+        onmouseout="this.style.background='var(--color-aged-gold)'"
+      >
+        Notify Me
+      </button>
+    </form>
+
+    <!-- Success message (hidden by default) -->
+    <div id="form-success" class="hidden mt-8">
+      <p class="font-cinzel text-sm tracking-widest" style="color: var(--color-aged-gold);">
+        You're in the record. We'll find you when the time comes.
+      </p>
+    </div>
+
+    <!-- Privacy note -->
+    <p class="mt-6 text-xs" style="color: rgba(232,224,208,0.28); letter-spacing: 0.05em;">
+      No spam. No commerce. Just the signal when it matters.
+    </p>
+
+  </div>
+</section>
+
+<script>
+  function handleSubmit(e: Event) {
+    const form = e.target as HTMLFormElement;
+    const successEl = document.getElementById('form-success');
+
+    // If JavaScript is available, handle Netlify form via fetch
+    e.preventDefault();
+    const data = new FormData(form);
+
+    fetch('/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams(data as unknown as Record<string, string>).toString(),
+    })
+      .then(() => {
+        form.style.display = 'none';
+        if (successEl) successEl.classList.remove('hidden');
+      })
+      .catch(() => {
+        form.submit(); // Fallback to native Netlify handling
+      });
+  }
+
+  // Expose to global scope for inline handler
+  (window as unknown as Record<string, unknown>).handleSubmit = handleSubmit;
+</script>

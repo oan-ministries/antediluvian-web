@@ -1,17 +1,463 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import WorldCard from '../components/WorldCard.astro';
+import EmailCapture from '../components/EmailCapture.astro';
 
+const worldCards = [
+  {
+    title: "The Watchers",
+    subtitle: "The Sons of God",
+    description: "Before the flood, two hundred angels left their appointed place and descended upon Mount Hermon, drawn by the beauty of mortal women. They took wives, taught forbidden knowledge, and ignited a war between heaven and earth. Their rebellion did not go unanswered — but its consequences could not be undone. The Watchers are bound in darkness, awaiting judgment.",
+    verse: "Genesis 6:2 — Book of Enoch, Chapter 6",
+    index: 0,
+  },
+  {
+    title: "The Nephilim",
+    subtitle: "The Mighty Men of Old",
+    description: "Born of angel and flesh, the Nephilim were neither fully mortal nor fully divine — giants in stature, tyrants in power, consuming the earth until there was nothing left to take. They filled the land with violence, desecrated the sacred, and shattered whatever order remained. They were the reason the world could not be allowed to continue as it was.",
+    verse: "Genesis 6:4 — Numbers 13:33",
+    index: 1,
+  },
+  {
+    title: "The Flood",
+    subtitle: "The Judgment of God",
+    description: "When the LORD saw that the wickedness of man was great in the earth, and that every imagination of the thoughts of his heart was only evil continually, He repented that He had made man. One man found grace. One family. One vessel. The rains came for forty days and forty nights, and everything that breathed on dry land perished. The world that was, ceased.",
+    verse: "Genesis 6:5–7 — 1 Peter 3:20",
+    index: 2,
+  },
+];
+
+const episodes = [
+  {
+    number: "I",
+    title: "Eden",
+    description: "The world as it was made. Play as one of the last who remembers the garden. Witness what was lost — and what was done with that loss.",
+    status: "Coming Soon",
+  },
+  {
+    number: "II",
+    title: "Descent",
+    description: "Follow the line of corruption. The bargains made. The knowledge given. The point at which an age became irredeemable.",
+    status: "Announced",
+  },
+  {
+    number: "III",
+    title: "Rain",
+    description: "The end of everything. Not a disaster — an answer. Walk the world in its final days and find out what it means to be remembered.",
+    status: "Planned",
+  },
+];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout>
+  <!-- 1. HERO -->
+  <Hero />
+
+  <!-- 2. THE WORLD -->
+  <section
+    id="world"
+    class="relative py-28 md:py-36 px-6"
+    style="background: var(--color-stone-black);"
+  >
+    <div class="max-w-6xl mx-auto">
+
+      <!-- Section header -->
+      <div class="text-center mb-20">
+        <p
+          class="font-cinzel text-xs tracking-[0.4em] uppercase mb-5"
+          style="color: var(--color-crimson); opacity: 0.9;"
+        >
+          Genesis 1–6 &bull; Book of Enoch
+        </p>
+        <h2
+          class="font-cinzel font-black uppercase"
+          style="font-size: clamp(2rem, 5vw, 3.75rem); color: #e8e0d0; letter-spacing: 0.1em;"
+        >
+          A World That Forgot God
+        </h2>
+        <div class="w-32 gold-rule mx-auto mt-6"></div>
+        <p
+          class="mt-8 text-sm md:text-base max-w-2xl mx-auto leading-relaxed"
+          style="color: rgba(232,224,208,0.5); line-height: 1.9;"
+        >
+          The antediluvian world was not primitive. It was ancient, civilized, and deeply fallen.
+          This is not mythology — it is the record of what came before everything we know.
+        </p>
+      </div>
+
+      <!-- Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-px" style="background: rgba(201,168,76,0.06);">
+        {worldCards.map((card) => (
+          <WorldCard {...card} />
+        ))}
+      </div>
+
+    </div>
+  </section>
+
+  <hr class="gold-rule max-w-4xl mx-auto" />
+
+  <!-- 3. THE GAME -->
+  <section
+    id="game"
+    class="relative py-28 md:py-36 px-6 overflow-hidden"
+    style="background: var(--color-stone-black);"
+  >
+    <!-- Background crimson glow -->
+    <div
+      class="absolute inset-0 pointer-events-none"
+      style="background: radial-gradient(ellipse 60% 40% at 50% 50%, rgba(139,0,0,0.07) 0%, transparent 70%);"
+    ></div>
+
+    <div class="max-w-6xl mx-auto relative z-10">
+
+      <!-- Section header -->
+      <div class="max-w-3xl mb-20">
+        <p
+          class="font-cinzel text-xs tracking-[0.4em] uppercase mb-5"
+          style="color: var(--color-aged-gold); opacity: 0.6;"
+        >
+          Narrative Adventure
+        </p>
+        <h2
+          class="font-cinzel font-black uppercase mb-6"
+          style="font-size: clamp(2rem, 5vw, 3.75rem); color: #e8e0d0; letter-spacing: 0.08em; line-height: 1.1;"
+        >
+          Antediluvian:<br />
+          <span style="color: var(--color-aged-gold);">Episode One</span>
+        </h2>
+        <div class="w-16 gold-rule mb-8"></div>
+        <p
+          class="text-sm md:text-base leading-relaxed mb-4"
+          style="color: rgba(232,224,208,0.6); line-height: 1.9;"
+        >
+          A narrative adventure game set in the Ancient Near Eastern world before the flood. No quest markers.
+          No morality meters. The weight of every choice is measured in the text of Scripture woven
+          throughout the story.
+        </p>
+        <p
+          class="text-sm md:text-base leading-relaxed"
+          style="color: rgba(232,224,208,0.5); line-height: 1.9;"
+        >
+          The King James text is not decoration — it is the architecture of the world. If you
+          recognize the words, you know what's coming. That is the point.
+        </p>
+      </div>
+
+      <!-- Episodes -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+        {episodes.map((ep) => (
+          <div
+            class="relative p-8 flex flex-col gap-4"
+            style="
+              border: 1px solid rgba(201,168,76,0.12);
+              background: rgba(10,10,10,0.8);
+            "
+          >
+            <!-- Episode number -->
+            <span
+              class="font-cinzel font-black"
+              style="font-size: 2.5rem; color: rgba(201,168,76,0.12); line-height: 1; letter-spacing: 0.1em;"
+            >
+              {ep.number}
+            </span>
+
+            <div>
+              <span
+                class="font-cinzel text-xs tracking-[0.3em] uppercase block mb-2"
+                style="color: var(--color-crimson); opacity: 0.8;"
+              >
+                Episode {ep.number}
+              </span>
+              <h3
+                class="font-cinzel font-bold uppercase tracking-widest text-base"
+                style="color: var(--color-aged-gold);"
+              >
+                {ep.title}
+              </h3>
+            </div>
+
+            <p class="text-xs leading-relaxed flex-1" style="color: rgba(232,224,208,0.5); line-height: 1.8;">
+              {ep.description}
+            </p>
+
+            <span
+              class="font-cinzel text-xs tracking-[0.25em] uppercase"
+              style="color: rgba(232,224,208,0.3);"
+            >
+              {ep.status}
+            </span>
+          </div>
+        ))}
+      </div>
+
+      <!-- Steam badge -->
+      <div class="flex items-center gap-4">
+        <a
+          href="#steam"
+          class="inline-flex items-center gap-3 px-8 py-3 font-cinzel text-xs tracking-[0.2em] uppercase font-semibold transition-all duration-300"
+          style="
+            border: 1px solid rgba(201,168,76,0.3);
+            color: var(--color-aged-gold);
+          "
+          onmouseover="this.style.borderColor='var(--color-aged-gold)'; this.style.background='rgba(201,168,76,0.06)'"
+          onmouseout="this.style.borderColor='rgba(201,168,76,0.3)'; this.style.background='transparent'"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.718L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0z"/>
+          </svg>
+          Coming to Steam
+        </a>
+        <span
+          class="font-cinzel text-xs tracking-widest uppercase"
+          style="color: rgba(232,224,208,0.25);"
+        >
+          PC &bull; Console TBA
+        </span>
+      </div>
+
+    </div>
+  </section>
+
+  <hr class="gold-rule max-w-4xl mx-auto" />
+
+  <!-- 4. KIDS SERIES -->
+  <section
+    id="kids"
+    class="relative py-28 md:py-32 px-6"
+    style="background: var(--color-stone-900);"
+  >
+    <div class="max-w-5xl mx-auto">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+
+        <!-- Text content -->
+        <div>
+          <p
+            class="font-cinzel text-xs tracking-[0.4em] uppercase mb-5"
+            style="color: var(--color-aged-gold); opacity: 0.6;"
+          >
+            For the Youngest Disciples
+          </p>
+          <h2
+            class="font-cinzel font-black uppercase mb-6"
+            style="font-size: clamp(2rem, 4vw, 3rem); color: #e8e0d0; letter-spacing: 0.08em; line-height: 1.1;"
+          >
+            Antediluvian<br />
+            <span style="color: var(--color-aged-gold);">Kids</span>
+          </h2>
+          <div class="w-12 gold-rule mb-8"></div>
+          <p
+            class="text-sm md:text-base leading-relaxed mb-6"
+            style="color: rgba(232,224,208,0.55); line-height: 1.9;"
+          >
+            The same ancient world. For the youngest disciples.
+          </p>
+          <p
+            class="text-sm leading-relaxed mb-10"
+            style="color: rgba(232,224,208,0.45); line-height: 1.9;"
+          >
+            Scripture-grounded, age-appropriate animated stories drawn from the same Genesis narrative —
+            bringing the pre-flood world to children with honesty, wonder, and reverence. No dumbing down.
+            No kitsch. Just the Word made visible.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-6">
+            <a
+              href="#youtube"
+              class="inline-flex items-center gap-2 font-cinzel text-xs tracking-[0.2em] uppercase font-semibold transition-colors duration-300"
+              style="color: var(--color-aged-gold);"
+              onmouseover="this.style.color='var(--color-aged-gold-light)'"
+              onmouseout="this.style.color='var(--color-aged-gold)'"
+            >
+              <svg width="14" height="10" viewBox="0 0 24 17" fill="currentColor" aria-hidden="true">
+                <path d="M23.498 2.683a3.004 3.004 0 0 0-2.113-2.127C19.505 0 12 0 12 0S4.495 0 2.615.556A3.004 3.004 0 0 0 .502 2.683C0 4.575 0 8.5 0 8.5s0 3.925.502 5.817a3.004 3.004 0 0 0 2.113 2.127C4.495 17 12 17 12 17s7.505 0 9.385-.556a3.004 3.004 0 0 0 2.113-2.127C24 12.425 24 8.5 24 8.5s0-3.925-.502-5.817zM9.545 12.065V4.935L15.818 8.5l-6.273 3.565z"/>
+              </svg>
+              Watch on YouTube
+            </a>
+            <a
+              href="#tiktok"
+              class="inline-flex items-center gap-2 font-cinzel text-xs tracking-[0.2em] uppercase font-semibold transition-colors duration-300"
+              style="color: rgba(232,224,208,0.4);"
+              onmouseover="this.style.color='rgba(232,224,208,0.7)'"
+              onmouseout="this.style.color='rgba(232,224,208,0.4)'"
+            >
+              <svg width="12" height="14" viewBox="0 0 24 27" fill="currentColor" aria-hidden="true">
+                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.28 8.28 0 0 0 4.84 1.55V6.79a4.85 4.85 0 0 1-1.07-.1z"/>
+              </svg>
+              Follow on TikTok
+            </a>
+          </div>
+        </div>
+
+        <!-- Video embed placeholder -->
+        <div class="relative">
+          <div
+            class="relative w-full overflow-hidden"
+            style="aspect-ratio: 16/9; background: #0a0a0a; border: 1px solid rgba(201,168,76,0.15);"
+          >
+            <div
+              class="absolute inset-0 flex items-center justify-center flex-col gap-4"
+              style="background: linear-gradient(135deg, #0d0d0d 0%, #111008 100%);"
+            >
+              <button
+                aria-label="Watch Antediluvian Kids trailer"
+                class="relative flex items-center justify-center w-16 h-16 rounded-full transition-all duration-300"
+                style="background: rgba(201,168,76,0.15); border: 1px solid rgba(201,168,76,0.4);"
+                onmouseover="this.style.background='rgba(201,168,76,0.25)'; this.style.borderColor='var(--color-aged-gold)'"
+                onmouseout="this.style.background='rgba(201,168,76,0.15)'; this.style.borderColor='rgba(201,168,76,0.4)'"
+              >
+                <svg width="18" height="20" viewBox="0 0 18 20" fill="none" style="margin-left: 3px;">
+                  <path d="M1 1L17 10L1 19V1Z" fill="var(--color-aged-gold)" stroke="var(--color-aged-gold)" stroke-width="1.5" stroke-linejoin="round"/>
+                </svg>
+              </button>
+              <span
+                class="font-cinzel text-xs tracking-[0.25em] uppercase"
+                style="color: rgba(201,168,76,0.4);"
+              >
+                Teaser Coming Soon
+              </span>
+            </div>
+
+            <div class="absolute top-3 left-3 w-4 h-4" style="border-top: 1px solid rgba(201,168,76,0.4); border-left: 1px solid rgba(201,168,76,0.4);"></div>
+            <div class="absolute top-3 right-3 w-4 h-4" style="border-top: 1px solid rgba(201,168,76,0.4); border-right: 1px solid rgba(201,168,76,0.4);"></div>
+            <div class="absolute bottom-3 left-3 w-4 h-4" style="border-bottom: 1px solid rgba(201,168,76,0.4); border-left: 1px solid rgba(201,168,76,0.4);"></div>
+            <div class="absolute bottom-3 right-3 w-4 h-4" style="border-bottom: 1px solid rgba(201,168,76,0.4); border-right: 1px solid rgba(201,168,76,0.4);"></div>
+          </div>
+
+          <p
+            class="mt-3 text-xs text-right font-cinzel tracking-widest uppercase"
+            style="color: rgba(201,168,76,0.3);"
+          >
+            E for Everyone &bull; Ages 4+
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <hr class="gold-rule max-w-4xl mx-auto" />
+
+  <!-- 5. EMAIL CAPTURE -->
+  <EmailCapture />
+
+  <hr class="gold-rule max-w-4xl mx-auto" />
+
+  <!-- 6. SUPPORT -->
+  <section
+    id="support"
+    class="relative py-24 px-6"
+    style="background: var(--color-stone-black);"
+  >
+    <div class="max-w-2xl mx-auto text-center">
+      <p
+        class="font-cinzel text-xs tracking-[0.4em] uppercase mb-6"
+        style="color: rgba(232,224,208,0.3);"
+      >
+        Ministry
+      </p>
+      <h2
+        class="font-cinzel font-semibold uppercase mb-6"
+        style="font-size: clamp(1.2rem, 3vw, 1.8rem); color: rgba(232,224,208,0.6); letter-spacing: 0.15em;"
+      >
+        This is ministry, not commerce.
+      </h2>
+      <div class="w-16 gold-rule mx-auto mb-8"></div>
+      <p
+        class="text-sm leading-relaxed mb-10"
+        style="color: rgba(232,224,208,0.4); line-height: 1.9;"
+      >
+        Antediluvian is produced by Of All Nations Ministries, a nonprofit organization.
+        Every story we tell is an act of obedience, not a business strategy.
+        If this work matters to you, consider joining us.
+      </p>
+      <a
+        href="https://oanministries.org/donate"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="font-cinzel text-sm tracking-[0.2em] uppercase font-semibold transition-all duration-300"
+        style="color: var(--color-aged-gold);"
+        onmouseover="this.style.color='var(--color-aged-gold-light)'; this.style.textDecoration='underline'; this.style.textUnderlineOffset='4px'"
+        onmouseout="this.style.color='var(--color-aged-gold)'; this.style.textDecoration='none'"
+      >
+        Support the Mission &rarr;
+      </a>
+    </div>
+  </section>
+
+  <!-- 7. FOOTER -->
+  <footer
+    class="relative py-16 px-6 border-t"
+    style="border-color: rgba(201,168,76,0.08); background: #050505;"
+  >
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col md:flex-row items-center md:items-start justify-between gap-8">
+
+        <!-- Brand -->
+        <div class="text-center md:text-left">
+          <p
+            class="font-cinzel font-black uppercase tracking-[0.2em] mb-2"
+            style="font-size: 1.3rem; color: var(--color-aged-gold); opacity: 0.85;"
+          >
+            Antediluvian
+          </p>
+          <p
+            class="text-xs font-cinzel tracking-widest uppercase"
+            style="color: rgba(232,224,208,0.28);"
+          >
+            A franchise of Of All Nations Ministries, Inc.
+          </p>
+        </div>
+
+        <!-- Links -->
+        <nav class="flex flex-col sm:flex-row gap-6 items-center" aria-label="Footer navigation">
+          {[
+            { label: 'The World', href: '#world' },
+            { label: 'The Game', href: '#game' },
+            { label: 'Kids', href: '#kids' },
+            { label: 'Notify Me', href: '#notify' },
+            { label: 'Ministry', href: 'https://oanministries.org' },
+          ].map(link => (
+            <a
+              href={link.href}
+              class="font-cinzel text-xs tracking-[0.2em] uppercase transition-colors duration-300"
+              style="color: rgba(232,224,208,0.3);"
+              onmouseover="this.style.color='var(--color-aged-gold)'"
+              onmouseout="this.style.color='rgba(232,224,208,0.3)'"
+              target={link.href.startsWith('http') ? '_blank' : undefined}
+              rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+            >
+              {link.label}
+            </a>
+          ))}
+        </nav>
+
+        <!-- Contact -->
+        <div class="text-center md:text-right">
+          <a
+            href="mailto:chad@oanministries.org"
+            class="font-cinzel text-xs tracking-widest uppercase transition-colors duration-300"
+            style="color: rgba(232,224,208,0.2);"
+            onmouseover="this.style.color='rgba(201,168,76,0.6)'"
+            onmouseout="this.style.color='rgba(232,224,208,0.2)'"
+          >
+            chad@oanministries.org
+          </a>
+        </div>
+      </div>
+
+      <!-- Bottom bar -->
+      <div
+        class="mt-12 pt-6 flex flex-col sm:flex-row justify-between items-center gap-3"
+        style="border-top: 1px solid rgba(201,168,76,0.07);"
+      >
+        <p class="text-xs font-cinzel tracking-widest uppercase" style="color: rgba(232,224,208,0.18);">
+          &copy; {new Date().getFullYear()} Of All Nations Ministries, Inc. All rights reserved.
+        </p>
+        <p class="text-xs font-cinzel tracking-widest uppercase" style="color: rgba(232,224,208,0.18);">
+          antediluvian.io
+        </p>
+      </div>
+    </div>
+  </footer>
+</BaseLayout>

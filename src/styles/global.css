@@ -1,0 +1,66 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Inter:wght@300;400;500;600&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-cinzel: 'Cinzel', serif;
+  --font-inter: 'Inter', sans-serif;
+
+  --color-stone-black: #080808;
+  --color-stone-900: #0f0f0f;
+  --color-stone-800: #1a1a1a;
+  --color-stone-700: #262626;
+  --color-stone-600: #333333;
+
+  --color-crimson: #A01010;
+  --color-crimson-dark: #8B0000;
+  --color-crimson-light: #C41E1E;
+
+  --color-aged-gold: #C9A84C;
+  --color-aged-gold-light: #DFC068;
+  --color-aged-gold-dark: #A8863A;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-stone-black);
+  color: #e8e0d0;
+  font-family: var(--font-inter);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Cinzel headings */
+.font-cinzel {
+  font-family: var(--font-cinzel);
+}
+
+/* Gold text */
+.text-aged-gold {
+  color: var(--color-aged-gold);
+}
+
+.text-crimson {
+  color: var(--color-crimson);
+}
+
+/* Divider */
+.gold-rule {
+  border: none;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--color-aged-gold), transparent);
+  opacity: 0.4;
+}
+
+/* Noise overlay for cinematic grain */
+.grain-overlay::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+}
